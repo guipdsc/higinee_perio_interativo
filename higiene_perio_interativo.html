@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Higiene Oral - Periodontologia FMDUP</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; line-height: 1.5; }
+        h2 { color: #2E7D32; border-bottom: 2px solid #81C784; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        input[type="checkbox"] { transform: scale(1.5); }
+        .pontos { background: #FFF3E0; padding: 15px; border-radius: 8px; margin: 10px 0; }
+        button { background: #4CAF50; color: white; padding: 12px 24px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        .contacto { background: #E8F5E8; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        details { margin: 10px 0; }
+        summary { cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1>🦷 Higiene Oral - Periodontologia FMDUP</h1>
+<p><strong>Aponte o QR e cuide das gengivas em 2 min/dia!</strong></p>
+
+<h2>📋 Como Fazer Corretamente</h2>
+<h3>Escovagem (2x/dia, 2 min)</h3>
+<p>Escova macia a 45° nas gengivas → movimentos circulares suaves. Todas as faces + língua.</p>
+
+<h3>Fio Dental (1x/dia noite)</h3>
+<p>Enrole nos dedos → "C" no dente → sobe/desce abaixo da gengiva.</p>
+
+<h3>Escovilhão</h3>
+<p>Horizontal entre dentes → frente/trás 5x. Lave após uso.</p>
+
+<h2>🎯 Avalie-se Agora (5 perguntas)</h2>
+<form id="quiz">
+    <label>1. Escovo 2x/dia, 2 min? <input type="checkbox" id="q1"></label><br><br>
+    <label>2. Uso fio/escovilhão diário? <input type="checkbox" id="q2"></label><br><br>
+    <label>3. Gengivas não sangram? <input type="checkbox" id="q3"></label><br><br>
+    <label>4. Evito lanchar doces? <input type="checkbox" id="q4"></label><br><br>
+    <label>5. Dentista nos últimos 6 meses? <input type="checkbox" id="q5"></label><br><br>
+    <button type="button" onclick="calcularPontos()">Ver meu nível!</button>
+</form>
+<div id="resultado" class="pontos" style="display:none;"></div>
+
+<h2>📅 Plano 7 Dias</h2>
+<table>
+    <tr><th>Dia</th><th>Escovagem+Fio</th><th>Nota</th><th>✓</th></tr>
+    <tr><td>1</td><td></td><td></td><td><input type="checkbox"></td></tr>
+    <tr><td>2</td><td></td><td></td><td><input type="checkbox"></td></tr>
+    <tr><td>3</td><td></td><td></td><td><input type="checkbox"></td></tr>
+    <tr><td>4</td><td></td><td></td><td><input type="checkbox"></td></tr>
+    <tr><td>5</td><td></td><td></td><td><input type="checkbox"></td></tr>
+    <tr><td>6</td><td></td><td></td><td><input type="checkbox"></td></tr>
+    <tr><td>7</td><td></td><td></td><td><input type="checkbox"></td></tr>
+</table>
+
+<div class="contacto">
+    <h2>📞 FMDUP Periodontologia</h2>
+    <p>📍 Rua Dr. Manuel Pereira da Silva<br>
+    📱 22x xxx xxx | WhatsApp<br>
+    🕒 Seg–Sex 9h–17h<br>
+    <strong>Marque o seu controlo!</strong></p>
+</div>
+
+<h2>❓ Perguntas Frequentes</h2>
+<details><summary>Sangramento?</summary><p>Placa bacteriana. Fio diário resolve em 7 dias.</p></details>
+<details><summary>Mau hálito?</summary><p>Limpe língua + enxaguante fluoretado.</p></details>
+<details><summary>Dentes mexem?</summary><p>Periodontite. Marque URGENTE!</p></details>
+
+<script>
+function calcularPontos() {
+    let pontos = 0;
+    for(let i=1; i<=5; i++) {
+        if(document.getElementById('q'+i).checked) pontos++;
+    }
+    let resultado = document.getElementById('resultado');
+    if(pontos <=1) {
+        resultado.innerHTML = '🚨 <strong>Atenção!</strong> Comece HOJE com fio diário.';
+    } else if(pontos <=3) {
+        resultado.innerHTML = '👍 <strong>Bom começo!</strong> Reforce fio.';
+    } else {
+        resultado.innerHTML = '🎉 <strong>Excelente!</strong> Continue assim!';
+    }
+    resultado.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
